@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-code-analyzer"
+version = "1.0.0"
+description = "RAG-based interactive CLI code understanding assistant"
+requires-python = ">=3.10"
+dependencies = [
+    "tree-sitter>=0.25",
+    "tree-sitter-python",
+    "tree-sitter-javascript",
+    "tree-sitter-typescript",
+    "tree-sitter-c",
+    "tree-sitter-cpp",
+    "tree-sitter-rust",
+    "tree-sitter-go",
+    "tree-sitter-java",
+    "networkx>=3.0",
+    "sentence-transformers>=2.0",
+    "chromadb>=0.4",
+    "google-generativeai>=0.8",
+    "litellm",
+    "rich>=13.0",
+    "prompt_toolkit>=3.0",
+    "numpy",
+]
+
+[project.scripts]
+rag = "rag_analyzer.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
